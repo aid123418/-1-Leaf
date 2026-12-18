@@ -76,7 +76,7 @@ all game code (Phases 1-9 below).
 
 ## Game design (v1)
 **Tree tiers** (placeholder, tune in Config): leaf caps 50 / 100 / 200 / 350 / 500;
-costs free / 500 / 5k / 50k / 500k Tree Bucks. Higher tiers shift chances toward rarer
+costs free / 500 / 15k / 400k / 15M Tree Bucks; growth 1 / 1.5 / 2 / 3 / 4 leaves per second. Higher tiers shift chances toward rarer
 leaves.
 
 **Leaf types** (placeholder values, tune in Config):
