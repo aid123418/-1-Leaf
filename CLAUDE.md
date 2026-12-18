@@ -41,22 +41,16 @@ a specific file in it. Ask me if you're not sure which folder a task needs.
 - Rate-limit client requests such as prune clicks.
 
 ## Current status (check vault/Progress.md for the latest)
-Built: circular arena with hill walls, 5 plots, shop area, forest, lighting. The 5 tree
-stages, 5 leaf shapes, plot pieces and scatter trees are modelled and placed in Studio.
-Modelled in Blender, waiting for my review, not in Studio yet: paths/plaza, stalls, farmer outfits
-and fountain (`assets/blender/Plaza.blend`). Not built yet: planters;
-all game code (Phases 1-9 below).
+Built: circular arena with hill walls, 5 plots, forest, lighting. All models are in Studio: 5 tree
+stages, 5 leaf shapes, plot pieces, scatter trees, and the plaza, paths, fountain, shop stalls and
+farmer outfits (`assets/blender/Plaza.blend`). Phase 1 code (Config, saved data, secure remotes,
+plot assignment) is done. A Studio-only glossy UI preview runs from `src/client/UITest.luau`.
+Not built yet: planters/pots; game code Phases 2-9.
 
 ## What to do next, in this order
-1. **Blender, batch by batch:** paths and plaza, shop stalls, farmer outfits, fountain.
-   Reference sheets are in `assets/figcraft/references/`. Path, stall and farmer sheets are
-   approved, and so is the fountain sheet (2026-12-16). For each batch: short plan, wait for my
-   OK, build, previews, stop for review.
-2. **Farmers** keep the normal Roblox R15 body. Only the outfit is modelled (straw hat,
-   overalls, boots, one held item).
-3. Planters later.
-4. **Game code, Phase 1.** Plan first. Prompt saved in `vault/Next Prompts.md`. I choose
-   whether this or the Blender batches come first.
+Follow "Resume here" in `vault/Next Prompts.md`: check Phase 1 with 3 players, then Prompts 4-9
+(trees easy to add, leaf display / Phase 2, admin test tools, pots and plants, biomes, price test).
+Plan first for each, and wait for my OK.
 
 ## Build order (one feature at a time, server owns the numbers)
 1. Foundation: Config.luau, saved data, secure remotes, plot assignment (assign a free
