@@ -27,6 +27,9 @@ LOOK = {
     "Tree_Filler_Blossom": ("Tree_Filler_Color.png",),
     "Tree_Filler_Card": ("Tree_Filler_Card.png",),
     "Plot_Cap": (),
+    "World_Props": ("World_Props_Color.png", "Plot_Props_Normal.png"),  # one atlas for plaza, stalls, farmers, fountain
+    "Path_Studs": ("Path_Studs_Color.png",),
+    "Stall_Tint": (),
     **{f"Plot_{n}": (f"Plot_{n}_Color.png", f"Plot_{n}_Normal.png") for n in ("Props", "Soil", "Grass")},
     **{f"Leaf_{n}_Tint_Green": (f"Leaf_{n}_Tint.png",) for n in LEAVES},
 }
@@ -72,6 +75,11 @@ the texture show the MeshPart colour, so one texture works for every colour.
 | `Plot_Base_*`, `Fence_Segment`, `Fence_Post`, `Plot_Sign_Frame`, `Plot_Sign_Face` | White (not tinted) | Overlay (the textures are solid) | Off |
 | `Fence_Cap`, `Plot_Sign_Cap` | The plot's own colour, see below | No texture | Off |
 
+| `Path_*_Top`, `Plaza_Floor_Studs` | White | Overlay (solid) | Off |
+| Other plaza, fountain, stall and farmer parts | White | Overlay (solid) | Off |
+| `Stall_Feet`, `Stall_Awning_Stripes`, `Farmer_Hat_Band` | The shop colour, see below | No texture | Off |
+
+- **Shop colours:** Tree #4FBF3A, Upgrade #FF9F45, Fertilizer #FFD93D, Robux #A56BFF.
 - **Leaf colours:** Green #7ED957, Yellow #FFD93D, Red #F0445A, Purple #8747F0, Gold #FFA51F.
 - **Plot colours:** pink #FF8FC7, yellow #FFD93D, sky blue #6EC6FF, orange #FF9F45, purple #A56BFF.
 
@@ -89,6 +97,8 @@ the texture show the MeshPart colour, so one texture works for every colour.
 - **Sprigs** are three leaves on one stem. The trees' leaf spots are made for sprigs.
 - **Leaf spots and the tree spot** are not in the FBX files. Use `src/shared/ModelPoints.luau`.
 - **Plot grass** has no normal map in Studio: the grass turned plain white with it. The script removes it.
+- **Stalls** are `Stall_Shared` (frame, awning, sign) plus one `Stall_<Shop>` (topper and goods) at the same CFrame.
+- **Farmers** keep the R15 body: `Farmer_Overalls` parts each match one R15 body part, `Farmer_Boot` goes on both feet, and one `Farmer_Item_<Shop>` in the hand.
 - **Left out on purpose:** `Preview_` objects, high-detail versions, and planters (not made yet).
 """
 
@@ -204,6 +214,15 @@ for n in SCATTER:
     for o in parts:
         o.location = (0, 0, 0)
     files.append(fbx(f"Scatter_{n}", parts))
+
+ob = open_blend("Plaza")
+col = lambda n: sorted((o for o in bpy.data.collections[n].objects if o.type == "MESH"), key=lambda o: o.name)
+groups["Paths and plaza"] = [fbx(n, col(n)) for n in ("Path_Ring", "Path_Plot", "Plaza_Floor", "Plaza_Edge")]
+groups["Fountain"] = [fbx("Plaza_Fountain", col("Plaza_Fountain"))]
+groups["Shop stalls"] = [fbx(n, col(n)) for n in ("Stall_Shared", "Stall_Tree", "Stall_Upgrade", "Stall_Fertilizer", "Stall_Robux")]
+groups["Farmers"] = [fbx("Farmer_Hat", [ob["Farmer_Hat"], ob["Farmer_Hat_Band"]]),
+                     fbx("Farmer_Overalls", [o for o in col("Farmer_Outfit") if o.name.startswith("Farmer_Overalls")]),
+                     fbx("Farmer_Boot", [ob["Farmer_Boot"]])] + [fbx(o.name, [o]) for o in col("Farmer_Items")]
 
 with open(POINTS, "w", encoding="utf-8", newline="\n") as f:
     f.write("""--!strict

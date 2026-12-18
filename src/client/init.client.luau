@@ -11,3 +11,8 @@ local function report()
 end
 
 player:GetAttributeChangedSignal("PlotIndex"):Connect(report)
+
+-- Glossy UI preview, Studio only (never in the live game)
+if game:GetService("RunService"):IsStudio() then
+	require(script.UITest).start()
+end

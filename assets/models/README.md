@@ -40,6 +40,11 @@ the texture show the MeshPart colour, so one texture works for every colour.
 | `Plot_Base_*`, `Fence_Segment`, `Fence_Post`, `Plot_Sign_Frame`, `Plot_Sign_Face` | White (not tinted) | Overlay (the textures are solid) | Off |
 | `Fence_Cap`, `Plot_Sign_Cap` | The plot's own colour, see below | No texture | Off |
 
+| `Path_*_Top`, `Plaza_Floor_Studs` | White | Overlay (solid) | Off |
+| Other plaza, fountain, stall and farmer parts | White | Overlay (solid) | Off |
+| `Stall_Feet`, `Stall_Awning_Stripes`, `Farmer_Hat_Band` | The shop colour, see below | No texture | Off |
+
+- **Shop colours:** Tree #4FBF3A, Upgrade #FF9F45, Fertilizer #FFD93D, Robux #A56BFF.
 - **Leaf colours:** Green #7ED957, Yellow #FFD93D, Red #F0445A, Purple #8747F0, Gold #FFA51F.
 - **Plot colours:** pink #FF8FC7, yellow #FFD93D, sky blue #6EC6FF, orange #FF9F45, purple #A56BFF.
 
@@ -49,11 +54,11 @@ the texture show the MeshPart colour, so one texture works for every colour.
 
 | File | Size in studs (X x Y x Z) | Triangles | Parts inside | Textures |
 |---|---|---:|---|---|
-| `Tree_Sapling.fbx` | 5.0 x 5.5 x 4.9 | 3,070 | `Tree_Sapling` 1,914<br>`Filler_Sapling` 1,140<br>`Cards_Sapling` 16 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
-| `Tree_Sprigling.fbx` | 8.3 x 8.9 x 8.3 | 4,376 | `Tree_Sprigling` 3,022<br>`Filler_Sprigling` 1,330<br>`Cards_Sprigling` 24 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
-| `Tree_Youngwood.fbx` | 12.3 x 11.8 x 12.3 | 6,476 | `Tree_Youngwood` 4,924<br>`Filler_Youngwood` 1,520<br>`Cards_Youngwood` 32 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
-| `Tree_Oakheart.fbx` | 15.9 x 15.4 x 15.9 | 9,118 | `Tree_Oakheart` 6,730<br>`Filler_Oakheart` 2,340<br>`Cards_Oakheart` 48 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
-| `Tree_GrandElder.fbx` | 20.4 x 20.0 x 20.8 | 11,932 | `Tree_GrandElder` 9,060<br>`Filler_GrandElder` 2,808<br>`Cards_GrandElder` 64 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
+| `Tree_Sapling.fbx` | 5.3 x 5.5 x 4.9 | 3,960 | `Tree_Sapling` 1,914<br>`Filler_Sapling` 2,030<br>`Cards_Sapling` 16 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
+| `Tree_Sprigling.fbx` | 8.3 x 8.9 x 8.4 | 5,548 | `Tree_Sprigling` 3,022<br>`Filler_Sprigling` 2,502<br>`Cards_Sprigling` 24 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
+| `Tree_Youngwood.fbx` | 12.3 x 11.8 x 12.6 | 8,110 | `Tree_Youngwood` 4,924<br>`Filler_Youngwood` 3,154<br>`Cards_Youngwood` 32 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
+| `Tree_Oakheart.fbx` | 16.7 x 15.4 x 16.5 | 11,492 | `Tree_Oakheart` 6,730<br>`Filler_Oakheart` 4,714<br>`Cards_Oakheart` 48 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
+| `Tree_GrandElder.fbx` | 21.1 x 20.0 x 21.3 | 15,118 | `Tree_GrandElder` 9,060<br>`Filler_GrandElder` 5,994<br>`Cards_GrandElder` 64 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png`<br>`Tree_Filler_Card.png` |
 
 ### Leaves
 
@@ -88,6 +93,43 @@ the texture show the MeshPart colour, so one texture works for every colour.
 | `Scatter_Tall.fbx` | 6.5 x 15.8 x 5.9 | 1,214 | `Scatter_Tall_Wood` 438<br>`Scatter_Tall_Leaves` 776 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png` |
 | `Scatter_Blossom.fbx` | 9.1 x 11.7 x 5.9 | 1,222 | `Scatter_Blossom_Wood` 446<br>`Scatter_Blossom_Leaves` 776 | `Tree_Bark_SoftStrokes_Color.png`<br>`Tree_Bark_SoftStrokes_Normal.png`<br>`Tree_Filler_Color.png` |
 
+### Paths and plaza
+
+| File | Size in studs (X x Y x Z) | Triangles | Parts inside | Textures |
+|---|---|---:|---|---|
+| `Path_Ring.fbx` | 37.6 x 1.2 x 16.5 | 738 | `Path_Ring_Edge` 690<br>`Path_Ring_Top` 48 | `World_Props_Color.png`<br>`Plot_Props_Normal.png`<br>`Path_Studs_Color.png` |
+| `Path_Plot.fbx` | 21.6 x 1.2 x 57.5 | 1,230 | `Path_Plot_Edge` 1,150<br>`Path_Plot_Top` 80 | `World_Props_Color.png`<br>`Plot_Props_Normal.png`<br>`Path_Studs_Color.png` |
+| `Plaza_Floor.fbx` | 82.0 x 0.4 x 82.0 | 2,016 | `Plaza_Floor_Studs` 288<br>`Plaza_Floor_Trim` 1,728 | `Path_Studs_Color.png`<br>`World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Plaza_Edge.fbx` | 25.9 x 1.1 x 10.9 | 168 | `Plaza_Edge` 168 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+
+### Fountain
+
+| File | Size in studs (X x Y x Z) | Triangles | Parts inside | Textures |
+|---|---|---:|---|---|
+| `Plaza_Fountain.fbx` | 19.4 x 18.0 x 19.4 | 5,972 | `Fountain_Basin` 2,328<br>`Fountain_Stem` 1,072<br>`Fountain_Top` 928<br>`Fountain_Water` 1,644 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+
+### Shop stalls
+
+| File | Size in studs (X x Y x Z) | Triangles | Parts inside | Textures |
+|---|---|---:|---|---|
+| `Stall_Shared.fbx` | 19.0 x 20.8 x 11.9 | 5,584 | `Stall_Awning_Cream` 960<br>`Stall_Awning_Stripes` 816<br>`Stall_Feet` 956<br>`Stall_Frame` 2,320<br>`Stall_Sign` 532 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Stall_Tree.fbx` | 11.0 x 22.2 x 5.0 | 2,290 | `Stall_Goods_Tree` 1,750<br>`Stall_Topper_Tree` 540 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Stall_Upgrade.fbx` | 10.8 x 22.2 x 4.0 | 798 | `Stall_Goods_Upgrade` 690<br>`Stall_Topper_Upgrade` 108 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Stall_Fertilizer.fbx` | 10.7 x 22.0 x 5.3 | 2,085 | `Stall_Goods_Fertilizer` 1,567<br>`Stall_Topper_Fertilizer` 518 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Stall_Robux.fbx` | 10.2 x 22.3 x 5.2 | 2,384 | `Stall_Goods_Robux` 1,692<br>`Stall_Topper_Robux` 692 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+
+### Farmers
+
+| File | Size in studs (X x Y x Z) | Triangles | Parts inside | Textures |
+|---|---|---:|---|---|
+| `Farmer_Hat.fbx` | 3.4 x 1.5 x 3.4 | 788 | `Farmer_Hat` 644<br>`Farmer_Hat_Band` 144 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Overalls.fbx` | 2.4 x 2.2 x 1.7 | 1,236 | `Farmer_Overalls_LeftLowerLeg` 108<br>`Farmer_Overalls_LeftUpperLeg` 108<br>`Farmer_Overalls_LowerTorso` 196<br>`Farmer_Overalls_RightLowerLeg` 108<br>`Farmer_Overalls_RightUpperLeg` 108<br>`Farmer_Overalls_UpperTorso` 608 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Boot.fbx` | 1.3 x 1.5 x 2.0 | 244 | `Farmer_Boot` 244 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Item_Fertilizer.fbx` | 2.0 x 2.4 x 2.1 | 518 | `Farmer_Item_Fertilizer` 518 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Item_Robux.fbx` | 1.7 x 2.0 x 1.7 | 564 | `Farmer_Item_Robux` 564 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Item_Tree.fbx` | 2.0 x 2.0 x 1.4 | 503 | `Farmer_Item_Tree` 503 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+| `Farmer_Item_Upgrade.fbx` | 1.4 x 3.4 x 0.4 | 164 | `Farmer_Item_Upgrade` 164 | `World_Props_Color.png`<br>`Plot_Props_Normal.png` |
+
 ## Good to know
 
 - **Origins.** Trees: centre of the trunk at ground level (roots go below it). Leaves and sprigs: the stem.
@@ -98,4 +140,6 @@ the texture show the MeshPart colour, so one texture works for every colour.
 - **Sprigs** are three leaves on one stem. The trees' leaf spots are made for sprigs.
 - **Leaf spots and the tree spot** are not in the FBX files. Use `src/shared/ModelPoints.luau`.
 - **Plot grass** has no normal map in Studio: the grass turned plain white with it. The script removes it.
+- **Stalls** are `Stall_Shared` (frame, awning, sign) plus one `Stall_<Shop>` (topper and goods) at the same CFrame.
+- **Farmers** keep the R15 body: `Farmer_Overalls` parts each match one R15 body part, `Farmer_Boot` goes on both feet, and one `Farmer_Item_<Shop>` in the hand.
 - **Left out on purpose:** `Preview_` objects, high-detail versions, and planters (not made yet).

@@ -6,6 +6,7 @@ local SPOT = Vector3.new(0, 0, 900) -- the showroom, outside the map. Its front 
 
 local WOOD, LEAVES, PINK = Color3.fromHex("B5733C"), Color3.fromHex("58A84B"), Color3.fromHex("FF8FC7")
 local GREEN, WHITE = Color3.fromHex("7ED957"), Color3.new(1, 1, 1)
+local SHOP_GREEN = Color3.fromHex("4FBF3A") -- Tree shop colour; the game recolours stalls and hat bands per shop
 local OVERLAY, CUTOUT = Enum.AlphaMode.Overlay, Enum.AlphaMode.Transparency
 
 -- First match wins: name pattern, MeshPart.Color, AlphaMode, DoubleSided
@@ -20,6 +21,14 @@ local RULES: { { any } } = {
 	{ "_Cap", PINK, OVERLAY, false }, -- the game recolours caps per plot
 	{ "^Plot_", WHITE, OVERLAY, false },
 	{ "^Fence_", WHITE, OVERLAY, false },
+	{ "^Stall_Feet", SHOP_GREEN, OVERLAY, false },
+	{ "^Stall_Awning_Stripes", SHOP_GREEN, OVERLAY, false },
+	{ "^Farmer_Hat_Band", SHOP_GREEN, OVERLAY, false },
+	{ "^Path_", WHITE, OVERLAY, false },
+	{ "^Plaza_", WHITE, OVERLAY, false },
+	{ "^Fountain_", WHITE, OVERLAY, false },
+	{ "^Stall_", WHITE, OVERLAY, false },
+	{ "^Farmer_", WHITE, OVERLAY, false },
 }
 
 -- Rows from front to back: distance back, gap between models, names
@@ -31,6 +40,17 @@ local ROWS: { { any } } = {
 	{ 90, 0, { "Plot_Base" } },
 	{ 90, 0, { "Plot_Fence" } },
 	{ 90, 0, { "Plot_Sign" } },
+	{ 140, 4, { "Farmer_Hat", "Farmer_Overalls", "Farmer_Boot",
+		"Farmer_Item_Tree", "Farmer_Item_Upgrade", "Farmer_Item_Fertilizer", "Farmer_Item_Robux" } },
+	{ 160, 0, { "Stall_Shared" } },
+	{ 160, 0, { "Stall_Tree" } }, -- each Stall_<Shop> sits on Stall_Shared at the same CFrame
+	{ 190, 6, { "Stall_Upgrade", "Stall_Fertilizer", "Stall_Robux" } },
+	-- The plaza pieces share the map centre as origin: one path spoke and ring piece around the fountain
+	{ 300, 0, { "Plaza_Floor" } },
+	{ 300, 0, { "Plaza_Edge" } },
+	{ 300, 0, { "Path_Ring" } },
+	{ 300, 0, { "Path_Plot" } },
+	{ 300, 0, { "Plaza_Fountain" } },
 }
 
 local folder = workspace:FindFirstChild("ImportedModels") or Instance.new("Folder")
@@ -53,6 +73,12 @@ local function setUp(part: MeshPart)
 			part.Color, part.DoubleSided = rule[2], rule[4]
 			part.Material = Enum.Material.SmoothPlastic
 			part.Anchored = true
+			if part.Name:find("^Tree_") or part.Name:find("^Filler_") then
+				part.CanCollide = true -- players bump into the trunk and canopy
+			elseif part.Name:find("^Cards_") or part.Name:find("^Farmer_") then
+				-- thin leaf cards would snag players; farmer clothes ride on the NPC body
+				part.CanCollide = false
+			end
 			local look = part:FindFirstChildOfClass("SurfaceAppearance")
 			if not look and part.TextureID ~= "" then
 				-- A TextureID ignores the see-through areas. A SurfaceAppearance lets the colour show.
@@ -109,8 +135,8 @@ end
 
 local floor = folder:FindFirstChild("ShowroomFloor") or Instance.new("Part")
 floor.Name = "ShowroomFloor"
-floor.Size = Vector3.new(130, 1, 145)
-floor.Position = SPOT + Vector3.new(0, -0.5, 55)
+floor.Size = Vector3.new(130, 1, 360)
+floor.Position = SPOT + Vector3.new(0, -0.5, 168)
 floor.Color = GREEN
 floor.Material = Enum.Material.SmoothPlastic
 floor.Anchored = true

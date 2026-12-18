@@ -259,8 +259,8 @@ def canopy(name, allspots, tips, body, R, Hc, H, nclump, ncard, tree, col):
     cen = [core+Vector((math.cos(a)*R*q, math.sin(a)*R*q, z*Hc)) for a, z, q in dirs]+[core+UP*Hc*.42]
     V, F, who = [], [], []
     size = {6: .50, 7: .48, 8: .46, 10: .42, 12: .40}[nclump]*(R+Hc)/2
-    for c in cen:
-        r = size*rng.uniform(.92, 1.08); balls = [(c, r*.78)]
+    def clump(c, r):
+        balls = [(c, r*.78)]
         for q in range(7):
             a = q*2.4+rng.uniform(-.3, .3); z = 1-(q+.5)/7*1.7; w = math.sqrt(max(0, 1-z*z)); balls.append((c+Vector((math.cos(a)*w, math.sin(a)*w, z*.8))*r*.52, r*rng.uniform(.44, .56)))
         bm = bmesh.new()
@@ -269,8 +269,21 @@ def canopy(name, allspots, tips, body, R, Hc, H, nclump, ncard, tree, col):
         for o in bpy.context.selected_objects: o.select_set(False)
         ob.select_set(True); m = ob.modifiers.new("f", "REMESH"); m.mode = "VOXEL"; m.voxel_size = r*.09; bpy.ops.object.modifier_apply(modifier="f")
         m = ob.modifiers.new("s", "SMOOTH"); m.factor = .5; m.iterations = 3; bpy.ops.object.modifier_apply(modifier="s")
-        n = sum(len(p.vertices)-2 for p in ob.data.polygons); m = ob.modifiers.new("d", "DECIMATE"); m.ratio = min(1, (235 if nclump > 8 else 190)/n); m.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier="d")
-        o = len(V); V += [v.co.copy() for v in ob.data.vertices]; F += [tuple(i+o for i in p.vertices) for p in ob.data.polygons]; who += [(c, r)]*len(ob.data.polygons); bpy.data.objects.remove(ob)
+        n = sum(len(p.vertices)-2 for p in ob.data.polygons); m = ob.modifiers.new("d", "DECIMATE"); m.ratio = min(1, (235 if nclump > 8 else 190)*min(1, r/size)/n); m.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier="d")
+        o = len(V); V.extend([v.co.copy() for v in ob.data.vertices]); F.extend([tuple(i+o for i in p.vertices) for p in ob.data.polygons]); who.extend([(c, r)]*len(ob.data.polygons)); bpy.data.objects.remove(ob)
+    for c in cen: clump(c, size*rng.uniform(.92, 1.08))
+    env = BVHTree.FromPolygons(V, F); zmin = min(v.z for v in V)
+    def outside(p):
+        """True when p is not under the crown's outer surface, seen from the middle of the crown."""
+        d = p-core; L = d.length; u = d/L; h = env.ray_cast(core+u*(L+30), -u, L+30)
+        return not h[0] or (h[0]-core).length < L
+    bare = [v.co*3 for v in tree.data.vertices if v.co.z*3 > zmin+size*.3 and outside(v.co*3)]      # wood poking out of the crown gets a small clump, so a pruned tree never shows bare stubs
+    added = 0
+    while bare:
+        p = max(bare, key=lambda q: (q-core).length); clump(p+(core-p).normalized()*size*.15, size*.5); added += 1
+        bare = [q for q in bare if (q-p).length > size*.55]
+    print("CLUMPS", name, "small clumps over bare wood:", added)
+    env = BVHTree.FromPolygons(V, F)
     shell = BVHTree.FromPolygons(V, F); span = 3.2+size*1.5
     uv = []
     for f, (c, r) in zip(F, who):                                         # wrap the painted leaves from 6 sides
@@ -288,11 +301,16 @@ def canopy(name, allspots, tips, body, R, Hc, H, nclump, ncard, tree, col):
     # cards: the emptiest places left in the crown
     test = [Vector((math.cos(i*2.4)*math.sqrt(1-z*z)*R*q, math.sin(i*2.4)*math.sqrt(1-z*z)*R*q, 0))+core+UP*z*Hc*.62*q for q in (.55, .70) for i in range(160) for z in [-.35+1.3*(i+.5)/160]]
     CV, CF, CU, put = [], [], [], []; w = size*.50
-    for _ in range(ncard):
-        free = [(min([shell.find_nearest(p)[3]]+[(p-q).length*.8 for q in put]), j) for j, p in enumerate(test)]; p = test[max(free)[1]]; put.append(p)
-        q = UP.rotation_difference((p-core).normalized()); a = rng.uniform(0, 6.28); X = q@Vector((math.cos(a), math.sin(a), 0))*w; Y = q@Vector((-math.sin(a), math.cos(a), 0))*w; Z = q@UP*w*.35; o = len(CV)
+    tries = 0
+    while len(put) < ncard and test and tries < 200:
+        tries += 1
+        free = [(min([shell.find_nearest(p)[3]]+[(p-q).length*.8 for q in put]), j) for j, p in enumerate(test)]; p = test.pop(max(free)[1])
+        q = UP.rotation_difference((p-core).normalized()); a = rng.uniform(0, 6.28); X = q@Vector((math.cos(a), math.sin(a), 0))*w; Y = q@Vector((-math.sin(a), math.cos(a), 0))*w; Z = q@UP*w*.6; o = len(CV)
+        if any(outside(v) for v in (p-X-Y-Z, p+X-Y-Z, p+X+Y-Z, p-X+Y-Z, p-Y+Z, p+Y+Z)): continue     # a card sticking out of the crown shows edge-on: skip that spot
+        put.append(p)
         CV += [p-X-Y-Z, p-Y+Z, p+X-Y-Z, p+X+Y-Z, p+Y+Z, p-X+Y-Z]; CU_ = [(.02, .02), (.5, .02), (.98, .02), (.98, .98), (.5, .98), (.02, .98)]     # bent down the middle, so it is never edge-on
         for f in ((0, 1, 4), (0, 4, 5), (1, 2, 3), (1, 3, 4)): CF.append(tuple(o+i for i in f)); CU += [CU_[i] for i in f]
+    print("CARDS", name, len(put), "of", ncard)
     return fill, finish("Cards", CV, CF, CU, card_material()), shell
 
 
